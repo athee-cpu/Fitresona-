@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>حجز الخدمات | FitResona</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background-color: #000;
+            color: white;
+            padding: 40px 20px 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .brand {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 26px;
+            color: red;
+        }
+
+        .navbar {
+            position: absolute;
+            top: 25px;
+            right: 20px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header .hero-title {
+            font-size: 64px;
+            margin-bottom: 10px;
+            color: red;
+        }
+
+        header .hero-subtitle {
+            font-size: 20px;
+            opacity: 0.85;
+        }
+
+        section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .box, .box-hover {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .box-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: red;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c40000;
+        }
+
+        .service-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .service {
+            width: 280px;
+        }
+
+        .price {
+            font-size: 22px;
+            color: #00a651;
+            margin: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #000;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="brand">
+        <div class="logo">
+            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="300" rx="60" fill="#E10600"/>
+            </svg>
+        </div>
+        <div class="brand-text">
+            <h1>FitResona</h1>
+        </div>
+    </a>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="#">Account</a></li>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#">Ask AI</a></li>
+        </ul>
+    </nav>
+
+    <h1 class="hero-title">FitResona</h1>
+    <p class="hero-subtitle">Fitness built around you</p>
+</header>
+
+<section>
+
+    <div class="box">
+        <h2>حجز الخدمات</h2>
+        <p>اختر الخدمة المناسبة لك وابدأ رحلتك</p>
+    </div>
+
+    <div class="service-container">
+
+        <div class="service box-hover">
+            <h2>تمارين</h2>
+            <p class="price">100 ريال</p>
+            <p>جلسات تدريب شخصية لرفع اللياقة وتقوية العضلات.</p>
+            <a href="payment_exercise.html" class="btn book-btn">احجز الآن</a>
+        </div>
+
+        <div class="service box-hover">
+            <h2>تغذية</h2>
+            <p class="price">80 ريال</p>
+            <p>خطة غذائية مخصصة لتحسين صحتك.</p>
+            <a href="payment_nutrition.html" class="btn book-btn">احجز الآن</a>
+        </div>
+
+        <div class="service box-hover">
+            <h2>تمارين وتغذية</h2>
+            <p class="price">150 ريال</p>
+            <p>باقة متكاملة لتحقيق أفضل النتائج.</p>
+            <a href="payment_combo.html" class="btn book-btn">احجز الآن</a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    ©️ 2026 FitResona. All rights reserved.
+</footer>
+
+<!-- ===== JavaScript (Login Check) ===== -->
+<script>
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    const bookButtons = document.querySelectorAll(".book-btn");
+
+    bookButtons.forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            if (!isLoggedIn) {
+                e.preventDefault();
+                window.location.href = "signin.html";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

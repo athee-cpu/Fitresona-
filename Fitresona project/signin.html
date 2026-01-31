@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 900px;
+            height: 550px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        /* الجانب الأسود */
+        .side-panel {
+            width: 300px;
+            background-color: #000;
+            color: #ffffff;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .side-panel h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+        }
+
+        .side-panel p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #f0f0f0;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        .features-list i {
+            margin-right: 10px;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        /* النموذج الأبيض */
+        .form-container {
+            flex: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .form-title {
+            color: #ff0000;
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #777; /* تغيير من الأحمر إلى الرمادي الفاتح */
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.1);
+            outline: none;
+        }
+
+        /* زر الانزلاق */
+        .slider-container {
+            display: flex;
+            background-color: #f0f0f0;
+            border-radius: 30px;
+            padding: 5px;
+            margin-bottom: 35px;
+            width: 300px;
+            position: relative;
+        }
+
+        .slider-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            z-index: 1;
+            transition: color 0.3s;
+            border-radius: 25px;
+            color: #666;
+        }
+
+        .slider-tab.active {
+            color: white;
+        }
+
+        .slider-background {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            height: calc(100% - 10px);
+            width: calc(50% - 5px);
+            background-color: #ff0000;
+            border-radius: 25px;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .slider-background.signup {
+            transform: translateX(calc(100% + 5px));
+        }
+
+        /* الأزرار */
+        .btn {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: #000;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .logout-btn {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background-color: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        /* الرسائل والروابط */
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .success {
+            background-color: rgba(0, 255, 0, 0.1);
+            color: #009900;
+            border: 1px solid #009900;
+        }
+
+        .error {
+            background-color: rgba(255, 0, 0, 0.1);
+            color: #cc0000;
+            border: 1px solid #cc0000;
+        }
+
+        .form-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #ff0000;
+        }
+        .cancel-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.cancel-btn {
+    background: transparent;
+    border: none;
+    color: red;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.cancel-btn:hover {
+    color: #c40000;
+    text-decoration: underline;
+}
+
+
+        .form-link a {
+            color: #ff0000;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .form-link a:hover {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        /* تنسيق النصوص داخل حقول الإدخال */
+        .form-group input::placeholder {
+            color: #aaa; /* لون رمادي للنص الداخلي */
+        }
+
+        /* تأثيرات للزر */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .btn.pulse {
+            animation: pulse 0.5s;
+        }
+
+        /* استجابة للهواتف */
+        @media (max-width: 950px) {
+            .container {
+                width: 95%;
+                height: auto;
+                flex-direction: column;
+            }
+
+            .side-panel {
+                width: 100%;
+                padding: 30px;
+            }
+
+            .form-container {
+                padding: 40px 30px;
+            }
+
+            .slider-container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الجانب الأسود -->
+        <div class="side-panel">
+            <h1>Account Benefits</h1>
+            <p>Welcome to our Secure. Private. Trusted. portal. Sign in to access your account or create a new one to get started.</p>
+            
+            <ul class="features-list">
+                <li><i class="fas fa-shield-alt"></i> Secure authentication</li>
+                <li><i class="fas fa-eye-slash"></i> Privacy protection</li>
+            </ul>
+            
+            <button class="btn logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+
+        <!-- النموذج الأبيض -->
+        <div class="form-container">
+            <!-- زر الانزلاق -->
+            <div class="slider-container">
+                <div class="slider-background" id="sliderBg"></div>
+                <div class="slider-tab active" id="loginTab">LOGIN</div>
+                <div class="slider-tab" id="signupTab">SIGN UP</div>
+            </div>
+
+            <!-- نموذج الدخول -->
+            <form id="loginForm">
+                <h2 class="form-title">Login to Your Account</h2>
+                
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+                
+                <div class="form-link">
+                    Don't have an account? <a href="#" id="goToSignup">Sign up here</a>
+                </div>
+                <div class="cancel-container">
+    <button type="button" class="cancel-btn" id="cancelBtn">
+        Cancel
+    </button>
+</div>
+
+            </form>
+
+            <!-- نموذج التسجيل -->
+            <form id="signupForm" style="display: none;">
+                <h2 class="form-title">Create New Account</h2>
+                
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn" id="signupBtn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </div>
+                
+                <div class="form-link">
+                    Already have an account? <a href="#" id="goToLogin">Login here</a>
+                </div>
+                <div class="cancel-container">
+    <button type="button" class="cancel-btn" id="cancelBtn">
+        Cancel
+    </button>
+</div>
+
+            </form>
+
+            <!-- رسائل التغذية الراجعة -->
+            <div class="message" id="messageBox"></div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const sliderBg = document.getElementById('sliderBg');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const goToSignup = document.getElementById('goToSignup');
+        const goToLogin = document.getElementById('goToLogin');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const messageBox = document.getElementById('messageBox');
+
+        // تبديل بين تسجيل الدخول والتسجيل
+        function showLogin() {
+            loginTab.classList.add('active');
+            signupTab.classList.remove('active');
+            sliderBg.classList.remove('signup');
+            loginForm.style.display = 'block';
+            signupForm.style.display = 'none';
+        }
+
+        function showSignup() {
+            signupTab.classList.add('active');
+            loginTab.classList.remove('active');
+            sliderBg.classList.add('signup');
+            signupForm.style.display = 'block';
+            loginForm.style.display = 'none';
+        }
+
+        // أحداث النقر على علامات التبويب
+        loginTab.addEventListener('click', showLogin);
+        signupTab.addEventListener('click', showSignup);
+        goToSignup.addEventListener('click', function(e) {
+            e.preventDefault();
+            showSignup();
+        });
+        goToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLogin();
+        });
+
+        // محاكاة عملية تسجيل الدخول
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // تأثير زر النبض
+            loginBtn.classList.add('pulse');
+            setTimeout(() => loginBtn.classList.remove('pulse'), 500);
+            
+            // التحقق من صحة البسيط
+            if (email && password) {
+                // محاكاة اتصال قاعدة البيانات
+                showMessage(`Login successful! Welcome back, ${email.split('@')[0]}`, 'success');
+                
+                // محاكاة إعادة توجيه لوحة التحكم
+                setTimeout(() => {
+                    showMessage('Redirecting to your dashboard...', 'success');
+                }, 1500);
+            } else {
+                showMessage('Please fill in all fields', 'error');
+            }
+        });
+
+        // محاكاة عملية إنشاء حساب
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // تأثير زر النبض
+            signupBtn.classList.add('pulse');
+            setTimeout(() => signupBtn.classList.remove('pulse'), 500);
+            
+            // التحقق من صحة
+            if (!name || !email || !password || !confirmPassword) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            // محاكاة اتصال قاعدة البيانات MySQL
+            showMessage(`Creating account for ${name}...`, 'success');
+            
+            // محاكاة إضافة المستخدم إلى قاعدة البيانات
+            setTimeout(() => {
+                showMessage('Account created successfully! Data saved to MySQL database.', 'success');
+                // إعادة تعيين النموذج
+                signupForm.reset();
+                // الانتقال إلى نموذج تسجيل الدخول
+                setTimeout(showLogin, 2000);
+            }, 1500);
+        });
+
+        // زر تسجيل الخروج
+        logoutBtn.addEventListener('click', function() {
+            // تأثير زر النبض
+            logoutBtn.classList.add('pulse');
+            setTimeout(() => logoutBtn.classList.remove('pulse'), 500);
+            
+            showMessage('You have been logged out successfully', 'success');
+            
+            // إعادة تعيين النماذج
+            loginForm.reset();
+            signupForm.reset();
+            
+            // العودة إلى نموذج تسجيل الدخول
+            setTimeout(showLogin, 1000);
+        });
+
+        // وظيفة عرض الرسائل
+        function showMessage(text, type) {
+            messageBox.textContent = text;
+            messageBox.className = `message ${type}`;
+            messageBox.style.display = 'block';
+            
+            // إخفاء الرسالة بعد 5 ثوانٍ
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 5000);
+        }
+
+        // تأثيرات إضافية للحقول عند التركيز
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            // تأثير عند التركيز
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            // تأثير عند فقدان التركيز
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+
+        // محاكاة حالة تسجيل الدخول (عند التحميل)
+        window.addEventListener('load', function() {
+            // عرض رسالة ترحيب
+            setTimeout(() => {
+                showMessage('Welcome! Please login or create a new account.', 'success');
+            }, 1000);
+        });
+        const cancelBtn = document.getElementById('cancelBtn');
+
+cancelBtn.addEventListener('click', function () {
+    window.location.href = 'index.html';
+});
+
+    </script>
+</body>
+</html>

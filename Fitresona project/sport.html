@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان موقع تدريب رياضي</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            color: black;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 15px;
+        }
+        
+        h1 {
+            color: #000000;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #333333;
+            font-size: 18px;
+        }
+        
+        .required {
+            color: #ff0000;
+        }
+        
+        .form-section {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-right: 4px solid #ff0000;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #000000;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: white;
+            color: black;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #ff0000;
+            border-color: #ff0000;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        
+        .checkbox-group-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px 20px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            width: auto;
+            margin-left: 8px;
+        }
+        
+        .other-input {
+            margin-top: 8px;
+            margin-right: 25px;
+            display: none;
+        }
+        
+        .btn-submit {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background-color: #cc0000;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .highlight {
+            color: #ff0000;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+            
+            .checkbox-group-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>استبيان موقع تدريب رياضي</h1>
+            <p class="subtitle">يرجى تعبئة هذا النموذج للمساعدة في تصميم برنامج تدريبي مناسب لك</p>
+            <p>جميع الحقول التي تحمل علامة <span class="required">*</span> إلزامية</p>
+        </div>
+        
+        <form id="sportsSurvey">
+            <!-- القسم الشخصي -->
+            <div class="form-section">
+                <h2>المعلومات الشخصية</h2>
+                
+                <div class="form-group">
+                    <label for="age">العمر <span class="required">*</span></label>
+                    <input type="number" id="age" name="age" min="10" max="100" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>الجنس <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="male" name="gender" value="male" required>
+                            <label for="male">ذكر</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="female" name="gender" value="female" required>
+                            <label for="female">أنثى</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weight">الوزن (كجم) <span class="required">*</span></label>
+                    <input type="number" id="weight" name="weight" min="30" max="300" step="0.1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="height">الطول (سم)</label>
+                    <input type="number" id="height" name="height" min="100" max="250">
+                </div>
+            </div>
+            
+            <!-- القسم الصحي -->
+            <div class="form-section">
+                <h2>الحالة الصحية</h2>
+                
+                <div class="form-group">
+                    <label for="health-level">مستوى النشاط البدني الحالي</label>
+                    <select id="health-level" name="health-level">
+                        <option value="">اختر مستوى نشاطك</option>
+                        <option value="sedentary">قليل النشاط (أعمل في مكتب ولا أمارس الرياضة)</option>
+                        <option value="light">خفيف (أمارس نشاط خفيف 1-2 مرات أسبوعياً)</option>
+                        <option value="moderate">متوسط (أمارس نشاط معتدل 3-4 مرات أسبوعياً)</option>
+                        <option value="active">نشط (أمارس نشاط مكثف 5 مرات أسبوعياً أو أكثر)</option>
+                        <option value="athlete">رياضي (أتدرب يومياً وأشارك في مسابقات)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>هل تعاني من أي حالات صحية؟</label>
+                    <div class="checkbox-group checkbox-group-columns">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="condition1" name="health-conditions" value="heart">
+                            <label for="condition1">أمراض قلبية</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="condition2" name="health-conditions" value="pressure">
+                            <label for="condition2">ضغط الدم</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="condition3" name="health-conditions" value="diabetes">
+                            <label for="condition3">سكري</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="condition4" name="health-conditions" value="joints">
+                            <label for="condition4">مشاكل في المفاصل</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="condition5" name="health-conditions" value="back">
+                            <label for="condition5">آلام الظهر</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="condition6" name="health-conditions" value="asthma">
+                            <label for="condition6">ربو أو مشاكل تنفسية</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <!-- تم حذف خانة "مشاكل في الغدة الدرقية" -->
+                            <input type="checkbox" id="condition8" name="health-conditions" value="cholesterol">
+                            <label for="condition8">ارتفاع الكوليسترول</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="condition-other" name="health-conditions" value="other">
+                            <label for="condition-other">أخرى</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="condition-none" name="health-conditions" value="none">
+                            <label for="condition-none">لا أعاني من أي حالة</label>
+                        </div>
+                    </div>
+                    
+                    <!-- حقل إدخال النص للحالة الأخرى -->
+                    <div id="otherConditionInput" class="other-input">
+                        <label for="other-condition-text">يرجى ذكر الحالة الصحية الأخرى:</label>
+                        <input type="text" id="other-condition-text" name="other-condition-text" placeholder="أدخل الحالة الصحية الأخرى هنا">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="injuries">هل لديك إصابات سابقة أو حالية تؤثر على قدرتك على ممارسة الرياضة؟</label>
+                    <textarea id="injuries" name="injuries" rows="3" placeholder="في حالة وجود إصابات، يرجى وصفها"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="medication">هل تتناول أي أدوية بشكل منتظم؟</label>
+                    <textarea id="medication" name="medication" rows="3" placeholder="يرجى ذكر الأدوية التي تتناولها"></textarea>
+                </div>
+            </div>
+            
+            <!-- قسم الالتزام -->
+            <div class="form-section">
+                <h2>التزامك التدريبي</h2>
+                
+                <div class="form-group">
+                    <label for="frequency">كم عدد الأيام التي يمكنك التدرب فيها أسبوعياً؟</label>
+                    <select id="frequency" name="frequency">
+                        <option value="">اختر عدد الأيام</option>
+                        <option value="1-2">1-2 يوم</option>
+                        <option value="3-4">3-4 أيام</option>
+                        <option value="5-6">5-6 أيام</option>
+                        <option value="7">كل يوم</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>هل تمارس أي رياضة حالياً؟ <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="current-yes" name="current-sport" value="yes" required>
+                            <label for="current-yes">نعم</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="current-no" name="current-sport" value="no" required>
+                            <label for="current-no">لا</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sport-type">إذا كانت الإجابة نعم، ما هي الرياضة التي تمارسها؟</label>
+                    <input type="text" id="sport-type" name="sport-type" placeholder="مثل: كرة القدم، السباحة، الجري، كمال الأجسام...">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-submit">إرسال الاستبيان</button>
+        </form>
+        
+        <div class="footer">
+            <p>جميع المعلومات التي تقدمها ستتم معالجتها بسرية تامة وسيتم استخدامها فقط لتصميم برنامج تدريبي مناسب لك.</p>
+            <p>للاستفسارات: <span class="highlight">info@trainingsite.com</span> | هاتف: <span class="highlight">+966 123 456 789</span></p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('sportsSurvey').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // الحصول على القيم المدخلة
+            const age = document.getElementById('age').value;
+            const weight = document.getElementById('weight').value;
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const currentSport = document.querySelector('input[name="current-sport"]:checked');
+            const otherConditionChecked = document.getElementById('condition-other').checked;
+            const otherConditionText = document.getElementById('other-condition-text').value;
+            
+            // التحقق من الحقول الإلزامية
+            if (!age || !weight || !gender || !currentSport) {
+                alert('يرجى تعبئة جميع الحقول الإلزامية (العمر، الجنس، الوزن، هل تمارس رياضة حالياً)');
+                return;
+            }
+            
+            // التحقق من العمر المنطقي
+            if (age < 10 || age > 100) {
+                alert('يرجى إدخال عمر واقعي بين 10 و 100 سنة');
+                return;
+            }
+            
+            // التحقق من الوزن المنطقي
+            if (weight < 30 || weight > 300) {
+                alert('يرجى إدخال وزن واقعي بين 30 و 300 كجم');
+                return;
+            }
+            
+            // التحقق من حالة "أخرى" إذا تم اختيارها
+            if (otherConditionChecked && !otherConditionText.trim()) {
+                alert('يرجى تحديد الحالة الصحية الأخرى في الحقل المخصص');
+                document.getElementById('other-condition-text').focus();
+                return;
+            }
+            
+            // جمع معلومات الحالات الصحية المختارة
+            const healthConditions = document.querySelectorAll('input[name="health-conditions"]:checked');
+            let conditionsList = [];
+            healthConditions.forEach(condition => {
+                if(condition.value !== 'none' && condition.value !== 'other') {
+                    conditionsList.push(condition.nextElementSibling.textContent);
+                }
+            });
+            
+            // إضافة الحالة "أخرى" إذا كانت محددة
+            if (otherConditionChecked && otherConditionText.trim()) {
+                conditionsList.push(`أخرى: ${otherConditionText}`);
+            }
+            
+            // عرض رسالة نجاح مع ملخص
+            let summary = `شكراً لك على تعبئة الاستبيان!\n\n`;
+            summary += `الملخص:\n`;
+            summary += `- العمر: ${age} سنة\n`;
+            summary += `- الجنس: ${gender.value === 'male' ? 'ذكر' : 'أنثى'}\n`;
+            summary += `- الوزن: ${weight} كجم\n`;
+            
+            if (conditionsList.length > 0) {
+                summary += `- الحالات الصحية: ${conditionsList.join('، ')}\n`;
+            } else if (document.getElementById('condition-none').checked) {
+                summary += `- الحالات الصحية: لا توجد حالات صحية\n`;
+            }
+            
+            // إضافة معلومات الرياضة الحالية إذا كانت موجودة
+            if (document.getElementById('current-yes').checked && document.getElementById('sport-type').value.trim()) {
+                summary += `- الرياضة الحالية: ${document.getElementById('sport-type').value}\n`;
+            }
+            
+            summary += `\nسيتم تحليل معلوماتك وسيتم إعداد برنامج تدريبي مناسب لك.\n\nسيتم التواصل معك قريباً عبر البريد الإلكتروني.`;
+            
+            alert(summary);
+            
+            // في حالة حقيقية، هنا نرسل البيانات إلى الخادم
+            // this.submit();
+        });
+        
+        // التحكم في عرض/إخفاء حقل "أخرى"
+        const otherCheckbox = document.getElementById('condition-other');
+        const otherInputDiv = document.getElementById('otherConditionInput');
+        
+        otherCheckbox.addEventListener('change', function() {
+            if(this.checked) {
+                otherInputDiv.style.display = 'block';
+                document.getElementById('condition-none').checked = false;
+            } else {
+                otherInputDiv.style.display = 'none';
+                document.getElementById('other-condition-text').value = '';
+            }
+        });
+        
+        // التأكد من تحديد خانة واحدة فقط "لا أعاني من أي حالة"
+        const noneCheckbox = document.getElementById('condition-none');
+        const allConditionCheckboxes = document.querySelectorAll('input[name="health-conditions"]');
+        
+        noneCheckbox.addEventListener('change', function() {
+            if(this.checked) {
+                allConditionCheckboxes.forEach(checkbox => {
+                    if(checkbox.id !== 'condition-none') {
+                        checkbox.checked = false;
+                    }
+                });
+                otherInputDiv.style.display = 'none';
+                document.getElementById('other-condition-text').value = '';
+            }
+        });
+        
+        // عند تحديد أي خانة أخرى، إلغاء تحديد "لا أعاني من أي حالة"
+        allConditionCheckboxes.forEach(checkbox => {
+            if(checkbox.id !== 'condition-none') {
+                checkbox.addEventListener('change', function() {
+                    if(this.checked && this.id !== 'condition-other') {
+                        noneCheckbox.checked = false;
+                    }
+                });
+            }
+        });
+        
+        // إذا كان المستخدم يمارس رياضة حالياً، اجعل حقل نوع الرياضة مطلوباً
+        const sportTypeField = document.getElementById('sport-type');
+        document.getElementById('current-yes').addEventListener('change', function() {
+            if(this.checked) {
+                sportTypeField.placeholder = "مثل: كرة القدم، السباحة، الجري، كمال الأجسام... (مطلوب)";
+            }
+        });
+        
+        document.getElementById('current-no').addEventListener('change', function() {
+            if(this.checked) {
+                sportTypeField.placeholder = "مثل: كرة القدم، السباحة، الجري، كمال الأجسام...";
+                sportTypeField.value = "";
+            }
+        });
+    </script>
+</body>
+</html>

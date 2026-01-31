@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FitResona | Personal Training</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* ===== Header ===== */
+        header {
+            background-color: #000;
+            color: white;
+            padding: 40px 20px 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ===== Brand (Logo + Name) ===== */
+        .brand {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .brand:hover {
+            transform: scale(1.03);
+        }
+
+        .brand:active {
+            transform: scale(0.97);
+            opacity: 0.85;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+        }
+
+        .logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 26px;
+            color: red;
+            transition: color 0.3s ease;
+        }
+
+        .brand-text p {
+            margin: 0;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .brand:hover h1 {
+            color: #ff2a2a;
+        }
+
+        /* ===== Navigation Bar ===== */
+        .navbar {
+            position: absolute;
+            top: 25px;
+            right: 20px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .navbar li {
+            position: relative;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: red;
+            left: 0;
+            bottom: -6px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== Account Dropdown ===== */
+        .account-menu {
+            cursor: pointer;
+        }
+
+        .account-dropdown {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            width: 260px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            padding: 15px;
+            display: none;
+            z-index: 100;
+        }
+
+        /* User Info */
+        .account-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .user-email {
+            font-size: 13px;
+            color: #000;
+            opacity: 0.7;
+        }
+
+        /* Buttons */
+        .account-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 12px;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.25s;
+        }
+
+        .account-btn:hover {
+            background: #f2f2f2;
+        }
+
+        .logout {
+            color: red;
+        }
+
+        /* ===== Hero Text ===== */
+        header .hero-title {
+            font-size: 64px;
+            margin-bottom: 10px;
+            color: red;
+        }
+
+        header .hero-subtitle {
+            font-size: 20px;
+            opacity: 0.85;
+        }
+
+        /* ===== Sections ===== */
+        section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* ===== Box Hover Effect with Red Accent ===== */
+        .box {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: 
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* الخط الأحمر */
+        .box::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 4px;
+            background-color: red;
+            transition: width 0.35s ease;
+        }
+
+        /* Hover */
+        .box:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+
+        .box:hover::after {
+            width: 100%;
+        }
+
+        /* Click */
+        .box:active {
+            transform: scale(0.98);
+        }
+
+        h2 {
+            color: #000;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: red;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c40000;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #000;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+
+    <!-- Brand (Clickable Logo + Name) -->
+    <a href="index.html" class="brand">
+        <div class="logo">
+            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="300" rx="60" fill="#E10600"/>
+                <path d="M80 100 C140 130,160 170,220 200"
+                      stroke="#DADADA"
+                      stroke-width="18"
+                      fill="none"
+                      stroke-linecap="round"/>
+                <rect x="55" y="75" width="45" height="65" rx="12" fill="#000"/>
+                <rect x="200" y="170" width="45" height="65" rx="12" fill="#000"/>
+            </svg>
+        </div>
+
+        <div class="brand-text">
+            <h1>FitResona</h1>
+        </div>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <ul>
+            <li class="account-menu">
+                <a id="accountBtn">Account ▾</a>
+                <div class="account-dropdown" id="accountDropdown">
+                    <!-- User Info -->
+                    <div class="account-user">
+                        <div class="avatar"></div>
+                        <div class="user-info">
+                            <span class="user-name">Name</span>
+                            <span class="user-email">example@email.com</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <button class="account-btn">My Orders</button>
+                    <button class="account-btn">Settings</button>
+                    <button class="account-btn logout">Log out</button>
+                </div>
+            </li>
+            <li><a href="#settings">Settings</a></li>
+            <li><a href="#ask-ai">Ask AI</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <h1 class="hero-title">FitResona</h1>
+    <p class="hero-subtitle">Fitness built around you</p>
+
+</header>
+
+<section>
+
+    <div class="box" style="text-align:center;">
+        <h2>Ready to Start?</h2>
+        <p>Book your first session and begin your fitness journey today.</p>
+        <a href="booking.html" class="btn">Start Booking</a>
+    </div>
+
+    <div class="box">
+        <h2>About Us</h2>
+        <p>
+            FitResona is a personal training platform designed to help individuals
+            reach their fitness goals in a way that fits their lifestyle, body,
+            and mindset.
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>About the Coach</h2>
+        <p>
+            Certified personal trainer specializing in strength training,
+            weight management, and functional fitness.
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    ©️ 2026 FitResona. All rights reserved.
+</footer>
+
+<script>
+    const accountBtn = document.getElementById("accountBtn");
+    const dropdown = document.getElementById("accountDropdown");
+
+    accountBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        dropdown.style.display =
+            dropdown.style.display === "block" ? "none" : "block";
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest(".account-menu")) {
+            dropdown.style.display = "none";
+        }
+    });
+</script>
+
+</body>
+</html>
